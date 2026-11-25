@@ -8,9 +8,7 @@
 <title>KMPL Season 05 - Player Auction</title>
 
 <style>
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
@@ -33,15 +31,9 @@ body{
   font-size:25px;
 }
 
-.header p{
-  color:#bbb;
-  margin:5px 0;
-}
+.header p{color:#bbb;margin:5px 0}
 
-.container{
-  max-width:1000px;
-  margin:auto;
-}
+.container{max-width:1000px;margin:auto}
 
 .status-bar{
   display:flex;
@@ -110,15 +102,8 @@ body{
   cursor:pointer;
 }
 
-.decrease-btn{
-  background:#d58a37;
-  color:#111;
-}
-
-.bid-btn{
-  background:#e5c044;
-  color:#111;
-}
+.decrease-btn{background:#d58a37;color:#111}
+.bid-btn{background:#e5c044;color:#111}
 
 .photo-bid-buttons button:disabled{
   opacity:.45;
@@ -159,10 +144,7 @@ body{
   margin-bottom:5px;
 }
 
-.detail strong{
-  color:#fff;
-  font-size:14px;
-}
+.detail strong{color:#fff;font-size:14px}
 
 .bid-box{
   background:#292929;
@@ -172,10 +154,7 @@ body{
   margin:15px 0;
 }
 
-.bid-label{
-  color:#aaa;
-  font-size:14px;
-}
+.bid-label{color:#aaa;font-size:14px}
 
 .current-bid{
   font-size:35px;
@@ -201,35 +180,13 @@ button{
   cursor:pointer;
 }
 
-button:disabled{
-  opacity:.5;
-  cursor:not-allowed;
-}
+button:disabled{opacity:.5;cursor:not-allowed}
 
-.sold-btn{
-  background:#20a45b;
-  color:white;
-}
-
-.unsold-btn{
-  background:#d64040;
-  color:white;
-}
-
-.next-btn{
-  background:#e5c044;
-  color:#111;
-}
-
-.normal-btn{
-  background:#444;
-  color:white;
-}
-
-.sync-btn{
-  background:#256bb5;
-  color:white;
-}
+.sold-btn{background:#20a45b;color:white}
+.unsold-btn{background:#d64040;color:white}
+.next-btn{background:#e5c044;color:#111}
+.normal-btn{background:#444;color:white}
+.sync-btn{background:#256bb5;color:white}
 
 .message{
   margin:15px 0;
@@ -241,13 +198,8 @@ button:disabled{
   display:none;
 }
 
-.message.error{
-  color:#ff8d8d;
-}
-
-.message.success{
-  color:#7ee5a0;
-}
+.message.error{color:#ff8d8d}
+.message.success{color:#7ee5a0}
 
 .loading{
   text-align:center;
@@ -276,10 +228,7 @@ button:disabled{
   text-align:center;
 }
 
-.modal-content h2{
-  color:#e5c45b;
-  margin-top:0;
-}
+.modal-content h2{color:#e5c45b;margin-top:0}
 
 .modal-content select{
   width:100%;
@@ -292,24 +241,10 @@ button:disabled{
   font-size:16px;
 }
 
-.modal-buttons{
-  display:flex;
-  gap:10px;
-}
-
-.modal-buttons button{
-  flex:1;
-}
-
-.confirm-btn{
-  background:#20a45b;
-  color:white;
-}
-
-.cancel-btn{
-  background:#555;
-  color:white;
-}
+.modal-buttons{display:flex;gap:10px}
+.modal-buttons button{flex:1}
+.confirm-btn{background:#20a45b;color:white}
+.cancel-btn{background:#555;color:white}
 
 .footer{
   text-align:center;
@@ -319,36 +254,19 @@ button:disabled{
 }
 
 @media(max-width:500px){
-  body{
-    padding:9px;
-  }
-
-  .auction-card{
-    padding:13px;
-  }
-
-  .player-photo,
-  .photo-fallback{
+  body{padding:9px}
+  .auction-card{padding:13px}
+  .player-photo,.photo-fallback{
     width:190px;
     height:190px;
   }
-
-  .player-name{
-    font-size:22px;
-  }
-
-  .player-details{
-    grid-template-columns:1fr 1fr;
-  }
-
+  .player-name{font-size:22px}
+  .player-details{grid-template-columns:1fr 1fr}
   .photo-bid-buttons button{
     font-size:15px;
     padding:12px 5px;
   }
-
-  .buttons button{
-    flex:1 1 40%;
-  }
+  .buttons button{flex:1 1 40%}
 }
 </style>
 </head>
@@ -375,7 +293,6 @@ button:disabled{
 
   <div id="auctionArea" class="auction-card" style="display:none">
 
-    <!-- PLAYER PHOTO AND BID BUTTONS -->
     <div class="photo-bid-area">
 
       <img
@@ -407,11 +324,9 @@ button:disabled{
         </button>
 
       </div>
-
     </div>
 
     <div id="playerName" class="player-name">PLAYER NAME</div>
-
     <div id="playerReg" class="player-reg">KMPL000</div>
 
     <div class="player-details">
@@ -498,13 +413,11 @@ button:disabled{
   GOLDEN WINGS PRESENTS KMPL SEASON 05
 </div>
 
-<!-- SOLD TEAM MODAL -->
 <div class="modal" id="soldModal">
 
   <div class="modal-content">
 
     <h2>PLAYER SOLD</h2>
-
     <p>Select Winning Team</p>
 
     <select id="teamSelect">
@@ -536,28 +449,33 @@ button:disabled{
 const API_URL =
 "https://script.google.com/macros/s/AKfycbx4_dUYrVPQEQjjWThl0q2vxYTt1SntdunMQbkN7LSV3t3JwiPhJgYTVkJQMJiI8PduSA/exec";
 
-const PASSWORD = "KMPL@2026";
+// നിങ്ങളുടെ നിലവിലുള്ള Apps Script password ചേർക്കുക
+const PASSWORD = "YOUR_APPS_SCRIPT_PASSWORD";
 
 const BASE_PRICE = 1000;
 const BID_INCREMENT = 1000;
 
+/* =====================================
+   OFFICIAL 16 TEAMS
+===================================== */
+
 const TEAM_LIST = [
-  "VOLCANO VARANJOOR",
   "SUPER STRIKERS ERUMAKULAM",
-  "DRAGON BOOSTER",
-  "CHAMPIONS ASAD",
-  "RSA NILESHWARAM",
   "RAJEEVIJI KALLIOT",
-  "WINDIES MARIKULAM",
-  "KIWIS KASARAGOD",
+  "CHAMPIONS ASAD",
+  "RSA NILESHWAR",
+  "KALLAI BROTHERS NILESHWAR",
+  "RAM BROTHERS PERIYA",
+  "WINDIES MARIKKALAM",
+  "DRAGON BOOSTER NATTAKAL",
   "ACADEMY BOYS BANDHADUKA",
-  "FC CHEMBENCHERRY",
+  "VOLCANO VARANJOOR",
+  "FC CHEMBANCHERY",
   "GMC THAIRA",
   "OPTICS PERIYA",
   "MARX KONNAKKAD",
-  "KALLAI BROTHERS",
-  "RAM BROTHERS PERIYA",
-  "PENDING NAME"
+  "ARJUNA NARKKILAKKAD",
+  "PERIYA KNIGHTRIDERS"
 ];
 
 /* =====================================
@@ -584,7 +502,6 @@ function byId(id){
 
 function showMessage(message,type=""){
   const box = byId("messageBox");
-
   box.textContent = message;
   box.className = "message " + type;
   box.style.display = "block";
@@ -629,11 +546,8 @@ function shufflePlayers(players){
   const list = [...players];
 
   for(let i=list.length-1;i>0;i--){
-
     const j = Math.floor(Math.random()*(i+1));
-
     [list[i],list[j]] = [list[j],list[i]];
-
   }
 
   return list;
@@ -682,9 +596,7 @@ async function loadPlayers(){
 
     const availablePlayers = allPlayers.filter(player=>{
       const status = getStatus(player);
-
-      return status !== "SOLD" &&
-             status !== "UNSOLD";
+      return status !== "SOLD" && status !== "UNSOLD";
     });
 
     unsoldPlayers = allPlayers.filter(player=>{
@@ -697,7 +609,6 @@ async function loadPlayers(){
     currentRound = 1;
 
     byId("roundLabel").textContent = "FIRST ROUND";
-
     byId("loading").style.display = "none";
 
     if(auctionPlayers.length === 0){
@@ -710,14 +621,12 @@ async function loadPlayers(){
       );
 
       updateCounter();
-
       return;
     }
 
     byId("auctionArea").style.display = "block";
 
     showPlayer();
-
     updateCounter();
 
     showMessage(
@@ -735,7 +644,6 @@ async function loadPlayers(){
     );
 
   }
-
 }
 
 /* =====================================
@@ -773,19 +681,13 @@ function showPlayer(){
     player.role || "-";
 
   byId("playerBatting").textContent =
-    player.battingStyle ||
-    player.batting ||
-    "-";
+    player.battingStyle || player.batting || "-";
 
   byId("playerBowling").textContent =
-    player.bowlingStyle ||
-    player.bowling ||
-    "-";
+    player.bowlingStyle || player.bowling || "-";
 
   byId("playerPreviousTeam").textContent =
-    player.previousTeam ||
-    player.team ||
-    "-";
+    player.previousTeam || player.team || "-";
 
   byId("currentBid").textContent =
     formatMoney(currentBid);
@@ -794,15 +696,12 @@ function showPlayer(){
 
   byId("playerPhoto").style.display = "block";
   byId("photoFallback").style.display = "none";
+  byId("playerPhoto").src = "";
 
   if(photo){
-
     byId("playerPhoto").src = photo;
-
   }else{
-
     photoError();
-
   }
 
   byId("bidButton").disabled = false;
@@ -810,9 +709,7 @@ function showPlayer(){
   byId("unsoldButton").disabled = false;
 
   updateDecreaseButton();
-
   updateCounter();
-
 }
 
 /* =====================================
@@ -820,10 +717,8 @@ function showPlayer(){
 ===================================== */
 
 function photoError(){
-
   byId("playerPhoto").style.display = "none";
   byId("photoFallback").style.display = "flex";
-
 }
 
 /* =====================================
@@ -842,7 +737,6 @@ function increaseBid(){
     formatMoney(currentBid);
 
   updateDecreaseButton();
-
 }
 
 /* =====================================
@@ -869,7 +763,6 @@ function decreaseBid(){
     formatMoney(currentBid);
 
   updateDecreaseButton();
-
 }
 
 /* =====================================
@@ -880,7 +773,6 @@ function updateDecreaseButton(){
 
   byId("decreaseBidButton").disabled =
     currentBid <= BASE_PRICE || isSaving;
-
 }
 
 /* =====================================
@@ -904,7 +796,6 @@ function loadTeamOptions(){
     select.appendChild(option);
 
   });
-
 }
 
 /* =====================================
@@ -918,15 +809,11 @@ function openSoldModal(){
   }
 
   loadTeamOptions();
-
   byId("soldModal").style.display = "flex";
-
 }
 
 function closeSoldModal(){
-
   byId("soldModal").style.display = "none";
-
 }
 
 /* =====================================
@@ -942,27 +829,18 @@ async function saveAuction(player,status,soldPrice=0,soldTeam=""){
   }
 
   const payload = {
-
     action:"auction",
-
     registrationNumber:registrationNumber,
-
     status:status,
-
     auctionStatus:status,
-
     soldPrice:Number(soldPrice),
-
     soldTeam:soldTeam,
-
     password:PASSWORD
-
   };
 
   const response = await fetch(API_URL,{
 
     method:"POST",
-
     redirect:"follow",
 
     headers:{
@@ -976,15 +854,10 @@ async function saveAuction(player,status,soldPrice=0,soldTeam=""){
   const result = await response.json();
 
   if(!result.success){
-
-    throw new Error(
-      result.message || "Auction save failed"
-    );
-
+    throw new Error(result.message || "Auction save failed");
   }
 
   return result;
-
 }
 
 /* =====================================
@@ -1000,11 +873,8 @@ async function confirmSold(){
   const team = byId("teamSelect").value;
 
   if(!team){
-
     alert("Please select a team");
-
     return;
-
   }
 
   const player = auctionPlayers[currentIndex];
@@ -1014,7 +884,6 @@ async function confirmSold(){
   }
 
   isSaving = true;
-
   updateButtons();
 
   try{
@@ -1051,11 +920,9 @@ async function confirmSold(){
   }finally{
 
     isSaving = false;
-
     updateButtons();
 
   }
-
 }
 
 /* =====================================
@@ -1071,7 +938,6 @@ async function markUnsold(){
   const player = auctionPlayers[currentIndex];
 
   isSaving = true;
-
   updateButtons();
 
   try{
@@ -1105,11 +971,9 @@ async function markUnsold(){
   }finally{
 
     isSaving = false;
-
     updateButtons();
 
   }
-
 }
 
 /* =====================================
@@ -1134,12 +998,10 @@ function nextPlayerAfterSave(){
     );
 
     updateCounter();
-
     return;
   }
 
   showPlayer();
-
 }
 
 /* =====================================
@@ -1159,7 +1021,6 @@ function nextPlayer(){
   }
 
   showPlayer();
-
 }
 
 /* =====================================
@@ -1179,7 +1040,6 @@ function previousPlayer(){
   }
 
   showPlayer();
-
 }
 
 /* =====================================
@@ -1196,19 +1056,15 @@ function syncUnsoldPlayers(){
     );
 
     return;
-
   }
 
   auctionPlayers = shufflePlayers(unsoldPlayers);
-
   unsoldPlayers = [];
 
   currentIndex = 0;
   currentRound = 2;
 
-  byId("roundLabel").textContent =
-    "UNSOLD ROUND";
-
+  byId("roundLabel").textContent = "UNSOLD ROUND";
   byId("auctionArea").style.display = "block";
 
   showPlayer();
@@ -1218,7 +1074,6 @@ function syncUnsoldPlayers(){
     " UNSOLD Players loaded for next round",
     "success"
   );
-
 }
 
 /* =====================================
@@ -1229,7 +1084,6 @@ function updateCounter(){
 
   byId("playerCounter").textContent =
     "Remaining Players: " + auctionPlayers.length;
-
 }
 
 /* =====================================
@@ -1243,7 +1097,6 @@ function updateButtons(){
   byId("unsoldButton").disabled = isSaving;
 
   updateDecreaseButton();
-
 }
 
 /* =====================================
@@ -1253,15 +1106,10 @@ function updateButtons(){
 function toggleFullscreen(){
 
   if(!document.fullscreenElement){
-
     document.documentElement.requestFullscreen?.();
-
   }else{
-
     document.exitFullscreen?.();
-
   }
-
 }
 
 /* =====================================
@@ -1271,7 +1119,6 @@ function toggleFullscreen(){
 document.addEventListener("DOMContentLoaded",()=>{
 
   loadTeamOptions();
-
   loadPlayers();
 
 });
