@@ -14,30 +14,30 @@ body{
   padding:15px;
   background:#101010;
   color:#fff;
-  font-family:Arial,Helvetica,sans-serif
+  font-family:Arial,Helvetica,sans-serif;
 }
 
 .header{
   text-align:center;
   padding:15px 5px;
   border-bottom:2px solid #d4af37;
-  margin-bottom:20px
+  margin-bottom:20px;
 }
 
 .header h1{
   color:#e5c45b;
   margin:5px 0;
-  font-size:25px
+  font-size:25px;
 }
 
 .header p{
   color:#bbb;
-  margin:5px 0
+  margin:5px 0;
 }
 
 .container{
   max-width:1000px;
-  margin:auto
+  margin:auto;
 }
 
 .status-bar{
@@ -47,7 +47,7 @@ body{
   gap:10px;
   margin-bottom:15px;
   color:#ddd;
-  font-size:14px
+  font-size:14px;
 }
 
 .auction-card{
@@ -55,7 +55,7 @@ body{
   border:2px solid #b99532;
   border-radius:16px;
   padding:18px;
-  text-align:center
+  text-align:center;
 }
 
 .player-photo{
@@ -64,7 +64,7 @@ body{
   object-fit:cover;
   border-radius:14px;
   border:3px solid #d4af37;
-  background:#333
+  background:#333;
 }
 
 .photo-fallback{
@@ -78,7 +78,7 @@ body{
   align-items:center;
   justify-content:center;
   font-size:65px;
-  margin:auto
+  margin:auto;
 }
 
 .photo-bid-area{
@@ -86,7 +86,7 @@ body{
   flex-direction:column;
   align-items:center;
   gap:13px;
-  margin-bottom:18px
+  margin-bottom:12px;
 }
 
 .photo-bid-buttons{
@@ -94,7 +94,7 @@ body{
   justify-content:center;
   gap:12px;
   width:100%;
-  max-width:380px
+  max-width:380px;
 }
 
 .photo-bid-buttons button{
@@ -104,78 +104,54 @@ body{
   border-radius:9px;
   font-size:17px;
   font-weight:bold;
-  cursor:pointer
+  cursor:pointer;
 }
 
 .decrease-btn{
   background:#d58a37;
-  color:#111
+  color:#111;
 }
 
 .bid-btn{
   background:#e5c044;
-  color:#111
+  color:#111;
 }
 
 .photo-bid-buttons button:disabled{
   opacity:.45;
-  cursor:not-allowed
+  cursor:not-allowed;
 }
 
 .player-name{
   font-size:27px;
   color:#e5c45b;
-  margin:8px 0;
-  font-weight:bold
+  margin:8px 0 4px;
+  font-weight:bold;
 }
 
 .player-reg{
   color:#aaa;
   font-size:14px;
-  margin-bottom:15px
+  margin-bottom:8px;
 }
 
-.player-details{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  text-align:left;
-  margin:18px 0
-}
-
-.detail{
-  background:#292929;
-  padding:12px;
-  border-radius:8px;
-  overflow-wrap:anywhere
-}
-
-.detail small{
-  display:block;
-  color:#aaa;
-  margin-bottom:5px
-}
-
-.detail strong{
-  color:#fff;
-  font-size:14px
-}
-
-/* UPDATED CURRENT BID DISPLAY */
+/* CURRENT BID - NEW POSITION AND DESIGN */
 
 .bid-box{
   background:#292929;
   border:2px solid #d4af37;
   padding:10px 15px;
   border-radius:12px;
-  margin:5px 0 15px
+  margin:8px auto 18px;
+  max-width:380px;
 }
 
 .bid-label{
   color:#ddd;
-  font-size:15px;
+  font-size:14px;
   font-weight:bold;
-  letter-spacing:1px
+  letter-spacing:1.5px;
+  margin-bottom:3px;
 }
 
 .current-bid{
@@ -184,7 +160,34 @@ body{
   color:#ffdf45;
   margin-top:2px;
   line-height:1.15;
-  text-shadow:0 0 10px rgba(255,215,0,.25)
+  text-shadow:0 0 10px rgba(255,215,0,.25);
+  font-variant-numeric:tabular-nums;
+}
+
+.player-details{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  text-align:left;
+  margin:18px 0;
+}
+
+.detail{
+  background:#292929;
+  padding:12px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+}
+
+.detail small{
+  display:block;
+  color:#aaa;
+  margin-bottom:5px;
+}
+
+.detail strong{
+  color:#fff;
+  font-size:14px;
 }
 
 .buttons{
@@ -192,7 +195,7 @@ body{
   flex-wrap:wrap;
   justify-content:center;
   gap:10px;
-  margin-top:15px
+  margin-top:15px;
 }
 
 button{
@@ -201,37 +204,37 @@ button{
   padding:12px 18px;
   font-weight:bold;
   font-size:14px;
-  cursor:pointer
+  cursor:pointer;
 }
 
 button:disabled{
   opacity:.5;
-  cursor:not-allowed
+  cursor:not-allowed;
 }
 
 .sold-btn{
   background:#20a45b;
-  color:white
+  color:white;
 }
 
 .unsold-btn{
   background:#d64040;
-  color:white
+  color:white;
 }
 
 .next-btn{
   background:#e5c044;
-  color:#111
+  color:#111;
 }
 
 .normal-btn{
   background:#444;
-  color:white
+  color:white;
 }
 
 .sync-btn{
   background:#256bb5;
-  color:white
+  color:white;
 }
 
 .message{
@@ -241,21 +244,21 @@ button:disabled{
   background:#292929;
   color:#ddd;
   text-align:center;
-  display:none
+  display:none;
 }
 
 .message.error{
-  color:#ff8d8d
+  color:#ff8d8d;
 }
 
 .message.success{
-  color:#7ee5a0
+  color:#7ee5a0;
 }
 
 .loading{
   text-align:center;
   padding:30px;
-  color:#e5c45b
+  color:#e5c45b;
 }
 
 .modal{
@@ -266,7 +269,7 @@ button:disabled{
   z-index:1000;
   align-items:center;
   justify-content:center;
-  padding:15px
+  padding:15px;
 }
 
 .modal-content{
@@ -276,12 +279,12 @@ button:disabled{
   padding:22px;
   width:100%;
   max-width:420px;
-  text-align:center
+  text-align:center;
 }
 
 .modal-content h2{
   color:#e5c45b;
-  margin-top:0
+  margin-top:0;
 }
 
 .modal-content select{
@@ -292,73 +295,74 @@ button:disabled{
   color:white;
   border:1px solid #777;
   border-radius:7px;
-  font-size:16px
+  font-size:16px;
 }
 
 .modal-buttons{
   display:flex;
-  gap:10px
+  gap:10px;
 }
 
 .modal-buttons button{
-  flex:1
+  flex:1;
 }
 
 .confirm-btn{
   background:#20a45b;
-  color:white
+  color:white;
 }
 
 .cancel-btn{
   background:#555;
-  color:white
+  color:white;
 }
 
 .footer{
   text-align:center;
   color:#777;
   font-size:12px;
-  margin:25px 0
+  margin:25px 0;
 }
 
 @media(max-width:500px){
 
   body{
-    padding:9px
+    padding:9px;
   }
 
   .auction-card{
-    padding:13px
+    padding:13px;
   }
 
   .player-photo,
   .photo-fallback{
     width:190px;
-    height:190px
+    height:190px;
   }
 
   .player-name{
-    font-size:22px
+    font-size:22px;
+  }
+
+  .player-reg{
+    font-size:13px;
+  }
+
+  .current-bid{
+    font-size:44px;
   }
 
   .player-details{
-    grid-template-columns:1fr 1fr
+    grid-template-columns:1fr 1fr;
   }
 
   .photo-bid-buttons button{
     font-size:15px;
-    padding:12px 5px
+    padding:12px 5px;
   }
 
   .buttons button{
-    flex:1 1 40%
-  }
-
-  /* Large bid amount on mobile */
-
-  .current-bid{
-    font-size:44px;
-    font-weight:900
+    flex:1 1 40%;
   }
 }
 </style>
@@ -385,6 +389,8 @@ button:disabled{
   </div>
 
   <div id="auctionArea" class="auction-card" style="display:none">
+
+    <!-- PLAYER PHOTO AND BID BUTTONS -->
 
     <div class="photo-bid-area">
 
@@ -415,13 +421,26 @@ button:disabled{
       </div>
     </div>
 
+    <!-- PLAYER NAME -->
+
     <div id="playerName" class="player-name">
       PLAYER NAME
     </div>
 
+    <!-- REGISTRATION NUMBER -->
+
     <div id="playerReg" class="player-reg">
       KMPL000
     </div>
+
+    <!-- CURRENT BID MOVED BELOW REGISTRATION NUMBER -->
+
+    <div class="bid-box">
+      <div class="bid-label">CURRENT BID</div>
+      <div id="currentBid" class="current-bid">₹1,000</div>
+    </div>
+
+    <!-- PLAYER DETAILS -->
 
     <div class="player-details">
 
@@ -452,10 +471,7 @@ button:disabled{
 
     </div>
 
-    <div class="bid-box">
-      <div class="bid-label">CURRENT BID</div>
-      <div id="currentBid" class="current-bid">₹1,000</div>
-    </div>
+    <!-- AUCTION ACTION BUTTONS -->
 
     <div class="buttons">
 
@@ -509,6 +525,8 @@ button:disabled{
 <div class="footer">
   GOLDEN WINGS PRESENTS KMPL SEASON 05
 </div>
+
+<!-- SOLD TEAM MODAL -->
 
 <div class="modal" id="soldModal">
 
@@ -584,7 +602,9 @@ function byId(id){
 }
 
 function showMessage(message,type=""){
+
   const box = byId("messageBox");
+
   box.textContent = message;
   box.className = "message " + type;
   box.style.display = "block";
@@ -603,6 +623,7 @@ function getRegNo(player){
 }
 
 function getStatus(player){
+
   return String(
     player.auctionStatus || player.status || "AVAILABLE"
   ).toUpperCase();
@@ -613,10 +634,13 @@ function getPlayerPhoto(player){
 }
 
 function shufflePlayers(players){
+
   const list = [...players];
 
   for(let i=list.length-1;i>0;i--){
+
     const j = Math.floor(Math.random()*(i+1));
+
     [list[i],list[j]] = [list[j],list[i]];
   }
 
@@ -665,11 +689,14 @@ async function loadPlayers(){
     allPlayers = data.players;
 
     const availablePlayers = allPlayers.filter(player=>{
+
       const status = getStatus(player);
+
       return status !== "SOLD" && status !== "UNSOLD";
     });
 
     unsoldPlayers = allPlayers.filter(player=>{
+
       return getStatus(player) === "UNSOLD";
     });
 
@@ -712,7 +739,6 @@ async function loadPlayers(){
       "Unable to load players: " + error.message,
       "error"
     );
-
   }
 }
 
@@ -1125,9 +1151,7 @@ function updateCounter(){
 function updateButtons(){
 
   byId("bidButton").disabled = isSaving;
-
   byId("soldButton").disabled = isSaving;
-
   byId("unsoldButton").disabled = isSaving;
 
   updateDecreaseButton();
@@ -1156,7 +1180,6 @@ function toggleFullscreen(){
 document.addEventListener("DOMContentLoaded",()=>{
 
   loadTeamOptions();
-
   loadPlayers();
 
 });
