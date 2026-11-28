@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KMPL Season 05 - Official Team Squads</title>
+<title>KMPL Season 05 - Team Squad</title>
 
 <style>
 *{box-sizing:border-box}
@@ -13,137 +13,84 @@ body{
   margin:0;
   font-family:Arial,Helvetica,sans-serif;
   background:#080d18;
-  color:#fff;
+  color:white;
 }
 
 header{
   text-align:center;
-  padding:28px 15px;
+  padding:25px 12px;
   background:linear-gradient(135deg,#111827,#172554,#111827);
   border-bottom:2px solid #d6a52a;
 }
 
 header h1{
-  margin:0;
   color:#facc15;
-  font-size:30px;
-  letter-spacing:1px;
+  font-size:27px;
+  margin:0;
 }
 
 header p{
-  margin:8px 0 0;
   color:#cbd5e1;
+  font-size:13px;
+  margin:8px 0 0;
 }
 
 .container{
-  width:min(1200px,95%);
+  width:min(1100px,95%);
   margin:22px auto;
 }
 
 .summary{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-bottom:22px;
+  gap:10px;
+  margin-bottom:20px;
 }
 
 .summary-box{
   background:#151e30;
-  padding:17px 10px;
   border:1px solid #334155;
   border-radius:12px;
+  padding:15px 5px;
   text-align:center;
 }
 
 .summary-box strong{
   display:block;
-  font-size:25px;
   color:#facc15;
+  font-size:21px;
+  overflow-wrap:anywhere;
 }
 
 .summary-box span{
-  font-size:12px;
   color:#cbd5e1;
-}
-
-.section-title{
-  color:#facc15;
-  margin:25px 0 14px;
-  font-size:21px;
-}
-
-.team-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:13px;
-}
-
-.team-card{
-  background:linear-gradient(145deg,#172033,#101827);
-  border:1px solid #475569;
-  border-radius:13px;
-  padding:17px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.team-card:hover{
-  border-color:#facc15;
-  transform:translateY(-3px);
-}
-
-.team-card.active{
-  border:2px solid #facc15;
-  background:#263247;
-}
-
-.team-card h3{
-  color:#fff;
-  font-size:15px;
-  margin:0 0 12px;
-  min-height:35px;
-}
-
-.team-card .count{
-  color:#facc15;
-  font-weight:bold;
-  font-size:13px;
-}
-
-.team-card .spent{
-  color:#cbd5e1;
-  font-size:13px;
-  margin-top:8px;
-}
-
-.team-card .remaining{
-  color:#86efac;
-  font-size:13px;
-  margin-top:5px;
-}
-
-.team-card .over{
-  color:#fca5a5;
+  font-size:10px;
 }
 
 .squad{
-  margin-top:28px;
   background:#111827;
   border:1px solid #475569;
   border-radius:15px;
-  padding:18px;
+  padding:17px;
 }
 
 .squad-header{
   text-align:center;
+  padding:15px 5px;
   border-bottom:1px solid #475569;
-  padding-bottom:17px;
 }
 
 .squad-header h2{
   color:#facc15;
-  margin:0 0 10px;
-  font-size:24px;
+  font-size:23px;
+  margin:0 0 8px;
+  overflow-wrap:anywhere;
+}
+
+.squad-header p{
+  color:#cbd5e1;
+  font-size:12px;
+  margin:0;
 }
 
 .team-stats{
@@ -155,26 +102,33 @@ header p{
 
 .stat{
   background:#1e293b;
-  padding:12px 5px;
   border-radius:9px;
+  padding:13px 4px;
   text-align:center;
 }
 
 .stat strong{
   display:block;
-  font-size:18px;
   color:#facc15;
+  font-size:18px;
+  overflow-wrap:anywhere;
 }
 
 .stat span{
-  font-size:11px;
   color:#cbd5e1;
+  font-size:10px;
+}
+
+.section-title{
+  color:#facc15;
+  font-size:19px;
+  margin:22px 0 13px;
 }
 
 .player-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:13px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
 }
 
 .player-card{
@@ -202,20 +156,19 @@ header p{
 }
 
 .player-info h3{
-  margin:0 0 7px;
-  color:#fff;
   font-size:15px;
+  margin:0 0 7px;
   overflow-wrap:anywhere;
 }
 
 .player-info p{
-  margin:4px 0;
   color:#cbd5e1;
   font-size:11px;
+  margin:4px 0;
   overflow-wrap:anywhere;
 }
 
-.player-info .price{
+.price{
   color:#facc15;
   font-size:14px;
   font-weight:bold;
@@ -225,39 +178,64 @@ header p{
 .actions{
   display:flex;
   flex-wrap:wrap;
-  gap:10px;
   justify-content:center;
+  gap:10px;
   margin:20px 0;
 }
 
 button{
   border:0;
-  padding:12px 17px;
   border-radius:8px;
+  padding:12px 17px;
+  font-size:13px;
   font-weight:bold;
   cursor:pointer;
-  font-size:13px;
 }
 
-.print-btn{
-  background:#eab308;
-  color:#111827;
+.share-btn{
+  background:#16a34a;
+  color:white;
 }
 
-.all-btn{
+.copy-btn{
   background:#2563eb;
-  color:#fff;
+  color:white;
 }
 
 .back-btn{
   background:#334155;
-  color:#fff;
+  color:white;
+}
+
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:13px;
+}
+
+.team-card{
+  background:#172033;
+  border:1px solid #475569;
+  padding:16px;
+  border-radius:12px;
+  cursor:pointer;
+}
+
+.team-card h3{
+  font-size:14px;
+  margin:0 0 10px;
+}
+
+.team-card p{
+  color:#cbd5e1;
+  font-size:12px;
 }
 
 .message{
   text-align:center;
-  padding:30px 10px;
+  padding:28px 10px;
   color:#cbd5e1;
+  overflow-wrap:anywhere;
 }
 
 .error{color:#fca5a5}
@@ -269,12 +247,14 @@ footer{
   font-size:12px;
 }
 
+.hidden{display:none!important}
+
 @media(max-width:600px){
   header h1{font-size:23px}
-  .summary-box strong{font-size:20px}
-  .team-stats{grid-template-columns:repeat(3,1fr)}
   .squad{padding:12px}
   .player-grid{grid-template-columns:1fr}
+  .team-stats{gap:6px}
+  .stat strong{font-size:15px}
 }
 </style>
 </head>
@@ -283,48 +263,37 @@ footer{
 
 <header>
   <h1>KMPL SEASON 05</h1>
-  <p>OFFICIAL TEAM SQUADS</p>
+  <p id="headerSubtitle">OFFICIAL TEAM SQUADS</p>
 </header>
 
 <div class="container">
 
-  <div class="summary">
-    <div class="summary-box">
-      <strong id="totalTeams">--</strong>
-      <span>TEAMS</span>
-    </div>
-
-    <div class="summary-box">
-      <strong id="totalPlayers">--</strong>
-      <span>SOLD PLAYERS</span>
-    </div>
-
-    <div class="summary-box">
-      <strong>₹1,00,000</strong>
-      <span>TEAM BUDGET</span>
-    </div>
+  <div id="loading" class="message">
+    Loading team details...
   </div>
 
-  <div class="actions">
-    <button class="all-btn" onclick="printAllTeams()">
-      DOWNLOAD ALL TEAMS PDF
-    </button>
-  </div>
+  <div id="errorBox" class="message error hidden"></div>
 
-  <h2 class="section-title">SELECT YOUR TEAM</h2>
+  <!-- ALL TEAMS VIEW -->
+  <section id="allTeamsSection" class="hidden">
 
-  <div id="teamGrid" class="team-grid">
-    <div class="message">Loading team details...</div>
-  </div>
+    <h2 class="section-title">SELECT YOUR TEAM</h2>
 
-  <div id="squadSection" class="squad" style="display:none">
+    <div id="teamGrid" class="team-grid"></div>
+
+  </section>
+
+  <!-- SINGLE TEAM VIEW -->
+  <section id="singleTeamSection" class="squad hidden">
 
     <div class="squad-header">
-      <h2 id="selectedTeamName"></h2>
-      <div id="selectedTeamId"></div>
+      <h2 id="teamName"></h2>
+      <p id="teamId"></p>
+      <p>OFFICIAL TEAM SQUAD · KMPL SEASON 05</p>
     </div>
 
     <div class="team-stats">
+
       <div class="stat">
         <strong id="playerCount">0</strong>
         <span>PLAYERS</span>
@@ -339,24 +308,26 @@ footer{
         <strong id="remaining">₹0</strong>
         <span>BALANCE</span>
       </div>
+
     </div>
 
     <div class="actions">
-      <button class="print-btn" onclick="printSelectedTeam()">
-        DOWNLOAD THIS TEAM PDF
+      <button class="share-btn" onclick="shareTeam()">
+        SHARE TEAM
       </button>
 
-      <button class="back-btn" onclick="showTeams()">
-        BACK TO TEAMS
+      <button class="copy-btn" onclick="copyTeamLink()">
+        COPY TEAM LINK
       </button>
     </div>
 
     <h3 class="section-title">TEAM PLAYERS</h3>
 
     <div id="playerGrid" class="player-grid"></div>
-  </div>
 
-  <div id="status" class="message"></div>
+  </section>
+
+  <div id="emptyMessage" class="message hidden"></div>
 
 </div>
 
@@ -369,7 +340,6 @@ footer{
 const API_URL =
 "https://script.google.com/macros/s/AKfycbx4_dUYrVPQEQjjWThl0q2vxYTt1SntdunMQbkN7LSV3t3JwiPhJgYTVkJQMJiI8PduSA/exec";
 
-let allTeams = [];
 let selectedTeam = null;
 
 function money(value){
@@ -377,7 +347,7 @@ function money(value){
 }
 
 function safe(value){
-  return String(value ?? "").replace(/[&<>"']/g, function(c){
+  return String(value ?? "").replace(/[&<>"']/g,function(c){
     return {
       "&":"&amp;",
       "<":"&lt;",
@@ -397,120 +367,155 @@ function fallbackPhoto(img){
   img.src = "https://placehold.co/200x240/1e293b/ffffff?text=KMPL";
 }
 
-async function loadTeams(){
+function showError(message){
+  document.getElementById("loading").classList.add("hidden");
 
-  const status = document.getElementById("status");
+  const box = document.getElementById("errorBox");
+  box.textContent = message;
+  box.classList.remove("hidden");
+}
+
+async function getAPIData(teamId){
+
+  let url = API_URL + "?action=teamplayers";
+
+  if(teamId){
+    url += "&team=" + encodeURIComponent(teamId);
+  }
+
+  const response = await fetch(url);
+
+  if(!response.ok){
+    throw new Error("API connection failed: " + response.status);
+  }
+
+  return await response.json();
+}
+
+/* ===================================
+   MAIN PAGE LOAD
+   =================================== */
+
+async function loadPage(){
+
+  const params = new URLSearchParams(location.search);
+  const teamParam = params.get("team");
 
   try{
 
-    const response = await fetch(API_URL + "?action=teamplayers");
-
-    if(!response.ok){
-      throw new Error("API connection failed: " + response.status);
-    }
-
-    const data = await response.json();
-
-    if(!data.success || !Array.isArray(data.teams)){
-      throw new Error(data.message || "Team data not available");
-    }
-
-    allTeams = data.teams;
-
-    document.getElementById("totalTeams").textContent =
-      data.totalTeams || allTeams.length;
-
-    document.getElementById("totalPlayers").textContent =
-      data.totalSoldPlayers || 0;
-
-    renderTeams();
-
-    const params = new URLSearchParams(location.search);
-    const teamParam = params.get("team");
+    document.getElementById("loading").classList.remove("hidden");
 
     if(teamParam){
 
-      const found = allTeams.find(t =>
-        String(t.teamId || "").toLowerCase() === teamParam.toLowerCase() ||
-        String(t.teamName || "").toLowerCase() === teamParam.toLowerCase()
-      );
+      // OWNER LINK:
+      // Ask server for only this team's squad.
+      const data = await getAPIData(teamParam);
 
-      if(found){
-        selectTeam(found.teamId);
+      if(!data.success || !data.team){
+        throw new Error(data.message || "Team not found");
       }
-    }
 
-    status.textContent = "";
+      document.getElementById("loading").classList.add("hidden");
+
+      renderSingleTeam(data.team);
+
+    }else{
+
+      // GENERAL PUBLIC PAGE:
+      // Show all teams only when no team ID is supplied.
+      const data = await getAPIData("");
+
+      if(!data.success || !Array.isArray(data.teams)){
+        throw new Error(data.message || "Team data not available");
+      }
+
+      document.getElementById("loading").classList.add("hidden");
+
+      renderAllTeams(data.teams);
+    }
 
   }catch(error){
 
-    status.innerHTML =
-      '<span class="error">Unable to load teams. Please refresh the page.<br>' +
-      safe(error.message) + '</span>';
+    showError(
+      "Unable to load team details. Please refresh the page. " +
+      error.message
+    );
+
   }
 }
 
-function renderTeams(){
+/* ===================================
+   GENERAL TEAM LIST
+   =================================== */
 
+function renderAllTeams(teams){
+
+  document.getElementById("headerSubtitle").textContent =
+    "OFFICIAL TEAM SQUADS";
+
+  const section = document.getElementById("allTeamsSection");
   const grid = document.getElementById("teamGrid");
 
-  grid.innerHTML = allTeams.map(team => {
+  section.classList.remove("hidden");
 
-    const over = Number(team.remaining) < 0;
+  grid.innerHTML = teams.map(team => {
 
     return `
       <div class="team-card"
-        id="card-${safe(team.teamId)}"
-        onclick="selectTeam('${safe(team.teamId)}')">
+        data-team="${safe(team.teamId)}">
 
         <h3>${safe(team.teamName)}</h3>
 
-        <div class="count">
-          ${Number(team.playerCount || 0)} PLAYERS
-        </div>
+        <p>${Number(team.playerCount || 0)} PLAYERS</p>
 
-        <div class="spent">
-          Spent: ${money(team.totalSpent)}
-        </div>
+        <p>Spent: ${money(team.totalSpent)}</p>
 
-        <div class="remaining ${over ? "over" : ""}">
-          Balance: ${money(team.remaining)}
-        </div>
+        <p>Balance: ${money(team.remaining)}</p>
 
       </div>
     `;
 
   }).join("");
+
+  grid.querySelectorAll(".team-card").forEach(card => {
+
+    card.addEventListener("click",function(){
+
+      const id = card.getAttribute("data-team");
+
+      location.href =
+        "team-players.html?team=" + encodeURIComponent(id);
+
+    });
+
+  });
 }
 
-function selectTeam(teamId){
+/* ===================================
+   SINGLE TEAM / OWNER VIEW
+   =================================== */
 
-  const team = allTeams.find(t => t.teamId === teamId);
-
-  if(!team) return;
+function renderSingleTeam(team){
 
   selectedTeam = team;
 
-  document.querySelectorAll(".team-card").forEach(card => {
-    card.classList.remove("active");
-  });
+  document.getElementById("headerSubtitle").textContent =
+    "OFFICIAL TEAM SQUAD";
 
-  const activeCard = document.getElementById("card-" + teamId);
+  document.getElementById("allTeamsSection").classList.add("hidden");
 
-  if(activeCard){
-    activeCard.classList.add("active");
-  }
+  const section = document.getElementById("singleTeamSection");
 
-  document.getElementById("squadSection").style.display = "block";
+  section.classList.remove("hidden");
 
-  document.getElementById("selectedTeamName").textContent =
-    team.teamName;
+  document.getElementById("teamName").textContent =
+    team.teamName || "KMPL TEAM";
 
-  document.getElementById("selectedTeamId").textContent =
-    team.teamId;
+  document.getElementById("teamId").textContent =
+    team.teamId || "";
 
   document.getElementById("playerCount").textContent =
-    team.playerCount || 0;
+    Number(team.playerCount || 0);
 
   document.getElementById("totalSpent").textContent =
     money(team.totalSpent);
@@ -520,19 +525,29 @@ function selectTeam(teamId){
 
   renderPlayers(team.players || []);
 
-  document.getElementById("squadSection").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  if(!team.players || team.players.length === 0){
+
+    document.getElementById("emptyMessage").textContent =
+      "No SOLD players found for this team.";
+
+    document.getElementById("emptyMessage").classList.remove("hidden");
+
+  }
 }
+
+/* ===================================
+   PLAYER DETAILS
+   =================================== */
 
 function renderPlayers(players){
 
   const grid = document.getElementById("playerGrid");
 
   if(!players.length){
+
     grid.innerHTML =
       '<div class="message">No players found.</div>';
+
     return;
   }
 
@@ -543,7 +558,8 @@ function renderPlayers(players){
     return `
       <div class="player-card">
 
-        <img src="${photo}"
+        <img
+          src="${photo}"
           alt="${safe(player.name)}"
           loading="lazy"
           referrerpolicy="no-referrer"
@@ -566,319 +582,69 @@ function renderPlayers(players){
           </div>
 
         </div>
+
       </div>
     `;
 
   }).join("");
 }
 
-function showTeams(){
+/* ===================================
+   SHARE OWNER LINK
+   =================================== */
 
-  document.getElementById("squadSection").style.display = "none";
+function getTeamLink(){
 
-  document.getElementById("teamGrid").scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
+  if(!selectedTeam) return "";
+
+  return location.origin +
+    location.pathname +
+    "?team=" +
+    encodeURIComponent(selectedTeam.teamId);
 }
 
-/* =====================================
-   PDF GENERATION
-   Opens a separate print window.
-   ===================================== */
+function shareTeam(){
 
-function makePrintTeam(team){
+  if(!selectedTeam) return;
 
-  const players = team.players || [];
+  const link = getTeamLink();
 
-  return `
-    <section class="team-page">
+  const message =
+    "KMPL SEASON 05\n" +
+    selectedTeam.teamName +
+    " - OFFICIAL TEAM SQUAD\n\n" +
+    "View your team players here:\n" +
+    link;
 
-      <header>
-        <h1>KMPL SEASON 05</h1>
-        <h2>${safe(team.teamName)}</h2>
-        <p>OFFICIAL TEAM SQUAD</p>
-      </header>
+  const whatsapp =
+    "https://wa.me/?text=" +
+    encodeURIComponent(message);
 
-      <div class="stats">
-
-        <div>
-          <strong>${Number(team.playerCount || 0)}</strong>
-          PLAYERS
-        </div>
-
-        <div>
-          <strong>${money(team.totalSpent)}</strong>
-          TOTAL SPENT
-        </div>
-
-        <div>
-          <strong>${money(team.remaining)}</strong>
-          BALANCE
-        </div>
-
-      </div>
-
-      <div class="players">
-
-        ${players.map(player => `
-          <div class="player">
-
-            <img
-              src="${safe(photoUrl(player))}"
-              alt="${safe(player.name)}"
-              onerror="this.style.display='none'">
-
-            <div>
-              <h3>${safe(player.name)}</h3>
-              <p>${safe(player.registrationNumber)}</p>
-              <p>${safe(player.place)} · ${safe(player.role)}</p>
-              <p>${safe(player.batting)} · ${safe(player.bowling)}</p>
-              <b>${money(player.soldPrice)}</b>
-            </div>
-
-          </div>
-        `).join("")}
-
-      </div>
-
-    </section>
-  `;
+  window.open(whatsapp,"_blank");
 }
 
-function printSelectedTeam(){
+async function copyTeamLink(){
 
-  if(!selectedTeam){
-    alert("Please select a team first.");
-    return;
+  const link = getTeamLink();
+
+  if(!link) return;
+
+  try{
+
+    await navigator.clipboard.writeText(link);
+
+    alert("Team link copied successfully!");
+
+  }catch(error){
+
+    prompt("Copy this team link:",link);
+
   }
-
-  openPDFWindow([selectedTeam]);
 }
 
-function printAllTeams(){
+/* START */
 
-  if(!allTeams.length){
-    alert("Team data is not loaded yet.");
-    return;
-  }
-
-  openPDFWindow(allTeams);
-}
-
-function openPDFWindow(teams){
-
-  // Open immediately during button click to avoid popup blocking.
-  const printWindow = window.open("", "_blank");
-
-  if(!printWindow){
-    alert("Popup blocked. Please allow popups for this website.");
-    return;
-  }
-
-  const pages = teams.map(makePrintTeam).join("");
-
-  const html = `
-  <!DOCTYPE html>
-  <html lang="en">
-
-  <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-      content="width=device-width,initial-scale=1">
-
-    <title>KMPL Season 05 Team Squads</title>
-
-    <style>
-
-      *{
-        box-sizing:border-box;
-      }
-
-      body{
-        margin:0;
-        padding:15px;
-        font-family:Arial,Helvetica,sans-serif;
-        background:#fff;
-        color:#111;
-      }
-
-      .team-page{
-        width:100%;
-        padding:10px;
-        page-break-after:always;
-        break-after:page;
-      }
-
-      .team-page:last-child{
-        page-break-after:auto;
-        break-after:auto;
-      }
-
-      header{
-        text-align:center;
-        border-bottom:3px solid #b88a15;
-        padding:12px 5px;
-      }
-
-      header h1{
-        color:#9a6b00;
-        font-size:25px;
-        margin:0 0 8px;
-      }
-
-      header h2{
-        font-size:21px;
-        margin:5px 0;
-      }
-
-      header p{
-        font-size:12px;
-      }
-
-      .stats{
-        display:flex;
-        justify-content:space-around;
-        gap:8px;
-        margin:15px 0;
-        padding:12px 5px;
-        background:#f1f5f9;
-        border:1px solid #cbd5e1;
-      }
-
-      .stats div{
-        text-align:center;
-        font-size:11px;
-      }
-
-      .stats strong{
-        display:block;
-        font-size:15px;
-        margin-bottom:4px;
-      }
-
-      .players{
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:9px;
-      }
-
-      .player{
-        display:flex;
-        align-items:center;
-        gap:8px;
-        padding:7px;
-        border:1px solid #cbd5e1;
-        border-radius:6px;
-        break-inside:avoid;
-      }
-
-      .player img{
-        width:62px;
-        height:72px;
-        object-fit:cover;
-        border-radius:5px;
-        flex-shrink:0;
-      }
-
-      .player h3{
-        font-size:12px;
-        margin:0 0 5px;
-      }
-
-      .player p{
-        font-size:10px;
-        margin:3px 0;
-      }
-
-      .player b{
-        display:block;
-        color:#946500;
-        font-size:12px;
-        margin-top:5px;
-      }
-
-      @page{
-        size:A4;
-        margin:10mm;
-      }
-
-      @media print{
-
-        body{
-          padding:0;
-        }
-
-        .team-page{
-          page-break-after:always;
-          break-after:page;
-        }
-
-        .team-page:last-child{
-          page-break-after:auto;
-          break-after:auto;
-        }
-
-        *{
-          -webkit-print-color-adjust:exact;
-          print-color-adjust:exact;
-        }
-      }
-
-    </style>
-
-  </head>
-
-  <body>
-
-    ${pages}
-
-    <script>
-
-      window.onload = async function(){
-
-        const images = Array.from(document.images);
-
-        await Promise.all(images.map(img => {
-
-          if(img.complete){
-            return Promise.resolve();
-          }
-
-          return new Promise(resolve => {
-
-            img.onload = resolve;
-            img.onerror = resolve;
-
-            setTimeout(resolve, 7000);
-
-          });
-
-        }));
-
-        setTimeout(function(){
-
-          window.focus();
-          window.print();
-
-        }, 1200);
-
-      };
-
-    <\/script>
-
-  </body>
-  </html>
-  `;
-
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
-}
-
-loadTeams();
+loadPage();
 
 </script>
 
