@@ -4,222 +4,400 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>KMPL Season 05 - Team Players</title>
+<title>KMPL Season 05 - Team Squads</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#080d18;
+  color:#fff;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b0d12;
-  color: #ffffff;
+header{
+  text-align:center;
+  padding:28px 15px;
+  background:linear-gradient(135deg,#111827,#172554,#111827);
+  border-bottom:2px solid #d6a52a;
 }
 
-header {
-  text-align: center;
-  padding: 26px 12px;
-  background: linear-gradient(135deg, #151515, #252525);
-  border-bottom: 3px solid #e9b949;
+header h1{
+  margin:0;
+  color:#facc15;
+  font-size:30px;
+  letter-spacing:1px;
 }
 
-header h1 {
-  margin: 0;
-  color: #f5c451;
-  font-size: 27px;
+header p{
+  margin:8px 0 0;
+  color:#cbd5e1;
 }
 
-header p {
-  margin: 8px 0 0;
-  color: #dddddd;
-  font-size: 13px;
-  letter-spacing: 1px;
+.container{
+  width:min(1200px,95%);
+  margin:22px auto;
 }
 
-.container {
-  width: 100%;
-  max-width: 1150px;
-  margin: auto;
-  padding: 16px;
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:22px;
 }
 
-.controls {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-bottom: 15px;
+.summary-box{
+  background:#151e30;
+  padding:17px 10px;
+  border:1px solid #334155;
+  border-radius:12px;
+  text-align:center;
 }
 
-input, select, button {
-  width: 100%;
-  min-height: 45px;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #383d49;
-  background: #171a22;
-  color: white;
-  font-size: 15px;
+.summary-box strong{
+  display:block;
+  font-size:25px;
+  color:#facc15;
 }
 
-button {
-  background: #e9b949;
-  color: #151515;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
+.summary-box span{
+  font-size:12px;
+  color:#cbd5e1;
 }
 
-.summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 18px 0;
+.section-title{
+  color:#facc15;
+  margin:25px 0 14px;
+  font-size:21px;
 }
 
-.summary-box {
-  background: #171a22;
-  border: 1px solid #303542;
-  border-radius: 10px;
-  text-align: center;
-  padding: 13px 5px;
+.team-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:13px;
 }
 
-.summary-box strong {
-  display: block;
-  color: #f5c451;
-  font-size: 22px;
+.team-card{
+  background:linear-gradient(145deg,#172033,#101827);
+  border:1px solid #475569;
+  border-radius:13px;
+  padding:17px;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.summary-box span {
-  display: block;
-  color: #c4c7d0;
-  font-size: 11px;
-  margin-top: 5px;
+.team-card:hover{
+  border-color:#facc15;
+  transform:translateY(-3px);
 }
 
-.section-title {
-  margin: 20px 0 12px;
-  color: #f5c451;
-  font-size: 18px;
+.team-card.active{
+  border:2px solid #facc15;
+  background:#263247;
 }
 
-.player-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 13px;
+.team-card h3{
+  color:#fff;
+  font-size:15px;
+  margin:0 0 12px;
+  min-height:35px;
 }
 
-.player-card {
-  background: #171a22;
-  border: 1px solid #343947;
-  border-radius: 12px;
-  padding: 16px;
-  overflow-wrap: anywhere;
+.team-card .count{
+  color:#facc15;
+  font-weight:bold;
+  font-size:13px;
 }
 
-.player-name {
-  font-size: 19px;
-  font-weight: bold;
-  color: #ffffff;
-  margin-bottom: 8px;
+.team-card .spent{
+  color:#cbd5e1;
+  font-size:13px;
+  margin-top:8px;
 }
 
-.reg-number {
-  display: inline-block;
-  font-size: 12px;
-  color: #f5c451;
-  background: #2b281e;
-  padding: 5px 8px;
-  border-radius: 5px;
-  margin-bottom: 12px;
+.team-card .remaining{
+  color:#86efac;
+  font-size:13px;
+  margin-top:5px;
 }
 
-.detail {
-  font-size: 14px;
-  color: #d5d7de;
-  margin: 7px 0;
-  line-height: 1.5;
+.team-card .over{
+  color:#fca5a5;
 }
 
-.detail strong {
-  color: #ffffff;
+.squad{
+  margin-top:28px;
+  background:#111827;
+  border:1px solid #475569;
+  border-radius:15px;
+  padding:18px;
 }
 
-.auction-box {
-  margin-top: 13px;
-  padding: 12px;
-  border-radius: 9px;
-  background: #10131a;
-  border: 1px solid #343947;
+.squad-header{
+  text-align:center;
+  border-bottom:1px solid #475569;
+  padding-bottom:17px;
 }
 
-.auction-heading {
-  color: #f5c451;
-  font-weight: bold;
-  font-size: 13px;
-  margin-bottom: 9px;
+.squad-header h2{
+  color:#facc15;
+  margin:0 0 10px;
+  font-size:24px;
 }
 
-.status {
-  display: inline-block;
-  margin-top: 5px;
-  padding: 5px 9px;
-  border-radius: 5px;
-  font-size: 12px;
-  font-weight: bold;
+.team-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:17px 0;
 }
 
-.status-sold {
-  color: #7ff0ad;
-  background: #123523;
+.stat{
+  background:#1e293b;
+  padding:12px 5px;
+  border-radius:9px;
+  text-align:center;
 }
 
-.status-unsold {
-  color: #ffb1b1;
-  background: #3a2020;
+.stat strong{
+  display:block;
+  font-size:18px;
+  color:#facc15;
 }
 
-.status-pending {
-  color: #ffdf89;
-  background: #3b3018;
+.stat span{
+  font-size:11px;
+  color:#cbd5e1;
 }
 
-.message {
-  text-align: center;
-  padding: 30px 12px;
-  color: #c5c8d1;
-  background: #171a22;
-  border-radius: 10px;
-  margin-top: 12px;
+.player-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;
 }
 
-.footer {
-  text-align: center;
-  padding: 25px 10px;
-  color: #8d929e;
-  font-size: 12px;
+.player-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#1e293b;
+  border:1px solid #334155;
+  border-radius:12px;
+  padding:11px;
+  min-width:0;
 }
 
-@media (min-width: 600px) {
-  .controls {
-    grid-template-columns: 2fr 2fr 1fr;
+.player-card img{
+  width:85px;
+  height:100px;
+  object-fit:cover;
+  border-radius:8px;
+  background:#334155;
+  flex-shrink:0;
+}
+
+.player-info{
+  min-width:0;
+}
+
+.player-info h3{
+  margin:0 0 7px;
+  color:#fff;
+  font-size:15px;
+  overflow-wrap:anywhere;
+}
+
+.player-info p{
+  margin:4px 0;
+  color:#cbd5e1;
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+
+.player-info .price{
+  color:#facc15;
+  font-size:14px;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin:20px 0;
+}
+
+button{
+  border:0;
+  padding:12px 17px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.print-btn{
+  background:#eab308;
+  color:#111827;
+}
+
+.all-btn{
+  background:#2563eb;
+  color:#fff;
+}
+
+.back-btn{
+  background:#334155;
+  color:#fff;
+}
+
+.message{
+  text-align:center;
+  padding:30px 10px;
+  color:#cbd5e1;
+}
+
+.error{color:#fca5a5}
+
+footer{
+  text-align:center;
+  color:#94a3b8;
+  padding:25px 10px;
+  font-size:12px;
+}
+
+/* PRINT AREA */
+#printArea{display:none}
+
+@media(max-width:600px){
+  header h1{font-size:23px}
+  .summary-box strong{font-size:20px}
+  .team-stats{grid-template-columns:repeat(3,1fr)}
+  .squad{padding:12px}
+  .player-grid{grid-template-columns:1fr}
+}
+
+@media print{
+  @page{
+    size:A4;
+    margin:10mm;
   }
 
-  .player-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  body{
+    background:#fff!important;
+    color:#111!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
   }
 
-  header h1 {
-    font-size: 34px;
+  body *{
+    visibility:hidden!important;
   }
-}
 
-@media (min-width: 950px) {
-  .player-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  #printArea,
+  #printArea *{
+    visibility:visible!important;
+  }
+
+  #printArea{
+    display:block!important;
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+  }
+
+  .print-team{
+    page-break-after:always;
+    break-after:page;
+    color:#111;
+    padding:5px;
+  }
+
+  .print-team:last-child{
+    page-break-after:auto;
+    break-after:auto;
+  }
+
+  .print-title{
+    text-align:center;
+    border-bottom:2px solid #b88a15;
+    padding-bottom:12px;
+    margin-bottom:15px;
+  }
+
+  .print-title h1{
+    font-size:23px;
+    color:#9a6b00;
+    margin:0 0 7px;
+  }
+
+  .print-title h2{
+    font-size:19px;
+    margin:0;
+  }
+
+  .print-stats{
+    display:flex;
+    justify-content:space-around;
+    gap:8px;
+    margin:12px 0 18px;
+    padding:12px 5px;
+    background:#f1f5f9!important;
+    border:1px solid #cbd5e1;
+    color:#111!important;
+  }
+
+  .print-stats div{
+    text-align:center;
+    font-size:12px;
+  }
+
+  .print-stats strong{
+    display:block;
+    font-size:15px;
+  }
+
+  .print-players{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .print-player{
+    display:flex;
+    gap:9px;
+    align-items:center;
+    border:1px solid #cbd5e1;
+    padding:7px;
+    border-radius:7px;
+    break-inside:avoid;
+    color:#111!important;
+  }
+
+  .print-player img{
+    width:65px;
+    height:75px;
+    object-fit:cover;
+    border-radius:5px;
+  }
+
+  .print-player h3{
+    font-size:13px;
+    margin:0 0 5px;
+  }
+
+  .print-player p{
+    font-size:10px;
+    margin:3px 0;
+  }
+
+  .print-price{
+    font-weight:bold;
+    color:#8a6100!important;
   }
 }
 </style>
@@ -229,334 +407,317 @@ button {
 
 <header>
   <h1>KMPL SEASON 05</h1>
-  <p>PLAYER LIST & AUCTION RESULTS</p>
+  <p>OFFICIAL TEAM SQUADS</p>
 </header>
 
-<main class="container">
-
-  <div class="controls">
-    <input
-      type="search"
-      id="searchInput"
-      placeholder="Search player name or registration number..."
-      aria-label="Search players"
-    >
-
-    <select id="teamFilter" aria-label="Filter by team">
-      <option value="">All Teams</option>
-      <option>VOLCANO VARANJOOR</option>
-      <option>DRAGON BOOSTER NATTAKAL</option>
-      <option>RAJEEVIJI KALLIOT</option>
-      <option>ACADEMY BOYS BANDHADUKA</option>
-      <option>KIWIS KASARAGOD</option>
-      <option>RSA NILESHWARAM</option>
-      <option>FC CHEMBENCHERY</option>
-      <option>CHAMPIONS AZAD</option>
-      <option>SUPER STRIKERS ERUMAKULAM</option>
-      <option>OPTICS PERIYA</option>
-      <option>GMC THAIRA</option>
-      <option>MARX KONNAKKAD</option>
-      <option>WINDIES MARIKULAM</option>
-      <option>KALLAI BROTHERS</option>
-      <option>RAM BROTHERS PERIYA</option>
-      <option>GREEN STAR KOLLADA</option>
-    </select>
-
-    <button id="refreshButton" type="button">
-      ↻ Refresh Players
-    </button>
-  </div>
+<div class="container">
 
   <div class="summary">
     <div class="summary-box">
-      <strong id="totalCount">0</strong>
-      <span>TOTAL PLAYERS</span>
+      <strong id="totalTeams">--</strong>
+      <span>TEAMS</span>
     </div>
-
     <div class="summary-box">
-      <strong id="soldCount">0</strong>
-      <span>SOLD</span>
+      <strong id="totalPlayers">--</strong>
+      <span>SOLD PLAYERS</span>
     </div>
-
     <div class="summary-box">
-      <strong id="unsoldCount">0</strong>
-      <span>UNSOLD</span>
+      <strong>₹1,00,000</strong>
+      <span>TEAM BUDGET</span>
     </div>
   </div>
 
-  <h2 class="section-title">Registered Players</h2>
-
-  <div id="message" class="message">
-    Loading players...
+  <div class="actions">
+    <button class="all-btn" onclick="printAllTeams()">
+      DOWNLOAD ALL TEAMS PDF
+    </button>
   </div>
 
-  <div id="playerGrid" class="player-grid"></div>
+  <h2 class="section-title">SELECT YOUR TEAM</h2>
 
-</main>
+  <div id="teamGrid" class="team-grid">
+    <div class="message">Loading team details...</div>
+  </div>
 
-<div class="footer">
-  GOLDEN WINGS PRESENTS · KMPL SEASON 05
+  <div id="squadSection" class="squad" style="display:none">
+    <div class="squad-header">
+      <h2 id="selectedTeamName"></h2>
+      <div id="selectedTeamId"></div>
+    </div>
+
+    <div class="team-stats">
+      <div class="stat">
+        <strong id="playerCount">0</strong>
+        <span>PLAYERS</span>
+      </div>
+      <div class="stat">
+        <strong id="totalSpent">₹0</strong>
+        <span>TOTAL SPENT</span>
+      </div>
+      <div class="stat">
+        <strong id="remaining">₹0</strong>
+        <span>BALANCE</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="print-btn" onclick="printSelectedTeam()">
+        DOWNLOAD THIS TEAM PDF
+      </button>
+      <button class="back-btn" onclick="showTeams()">
+        BACK TO TEAMS
+      </button>
+    </div>
+
+    <h3 class="section-title">TEAM PLAYERS</h3>
+    <div id="playerGrid" class="player-grid"></div>
+  </div>
+
+  <div id="status" class="message"></div>
 </div>
 
+<div id="printArea"></div>
+
+<footer>
+  GOLDEN WINGS PRESENTS · KMPL SEASON 05
+</footer>
+
 <script>
-"use strict";
-
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbx4_dUYrVPQEQjjWThl0q2vxYTt1SntdunMQbkN7LSV3t3JwiPhJgYTVkJQMJiI8PduSA/exec?action=publicPlayers";
+"https://script.google.com/macros/s/AKfycbx4_dUYrVPQEQjjWThl0q2vxYTt1SntdunMQbkN7LSV3t3JwiPhJgYTVkJQMJiI8PduSA/exec";
 
-let allPlayers = [];
+let allTeams = [];
+let selectedTeam = null;
 
-const playerGrid = document.getElementById("playerGrid");
-const message = document.getElementById("message");
-const searchInput = document.getElementById("searchInput");
-const teamFilter = document.getElementById("teamFilter");
-const refreshButton = document.getElementById("refreshButton");
+function money(value){
+  return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
 
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    const map = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-    return map[char];
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, function(c){
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[c];
   });
 }
 
-function getValue(player, keys) {
-  for (const key of keys) {
-    if (
-      player[key] !== undefined &&
-      player[key] !== null &&
-      player[key] !== ""
-    ) {
-      return player[key];
-    }
-  }
-  return "";
+function photoUrl(player){
+  return player.photoUrl || player.photo || "";
 }
 
-function normalizeStatus(player) {
-  const raw = getValue(player, [
-    "auctionStatus",
-    "auction_status",
-    "Auction Status",
-    "status"
-  ]);
-
-  const status = String(raw || "PENDING").trim().toUpperCase();
-
-  if (status === "SOLD") return "SOLD";
-  if (status === "UNSOLD") return "UNSOLD";
-
-  return "PENDING";
+function fallbackPhoto(img){
+  img.onerror = null;
+  img.src = "https://placehold.co/200x240/1e293b/ffffff?text=KMPL";
 }
 
-function formatPrice(value) {
-  if (value === "" || value === null || value === undefined) {
-    return "—";
-  }
+async function loadTeams(){
+  const status = document.getElementById("status");
 
-  const number = Number(value);
+  try{
+    const response = await fetch(API_URL + "?action=teamplayers");
+    const data = await response.json();
 
-  if (!Number.isFinite(number)) {
-    return escapeHTML(value);
-  }
-
-  return "₹" + number.toLocaleString("en-IN");
-}
-
-function renderPlayers() {
-  const search = searchInput.value.trim().toLowerCase();
-  const selectedTeam = teamFilter.value.trim().toLowerCase();
-
-  const filtered = allPlayers.filter(function(player) {
-    const name = String(getValue(player, [
-      "name", "Name"
-    ])).toLowerCase();
-
-    const reg = String(getValue(player, [
-      "registrationNumber",
-      "registration_number",
-      "Registration Number"
-    ])).toLowerCase();
-
-    const previousTeam = String(getValue(player, [
-      "team", "previousTeam", "previous_team", "Previous Team"
-    ])).trim();
-
-    const soldTeam = String(getValue(player, [
-      "soldTeam", "sold_team", "Sold Team"
-    ])).trim();
-
-    const status = normalizeStatus(player);
-
-    const teamForFilter =
-      status === "SOLD" && soldTeam ? soldTeam : previousTeam;
-
-    const matchesSearch =
-      name.includes(search) || reg.includes(search);
-
-    const matchesTeam =
-      !selectedTeam ||
-      teamForFilter.toLowerCase() === selectedTeam;
-
-    return matchesSearch && matchesTeam;
-  });
-
-  document.getElementById("totalCount").textContent =
-    allPlayers.length;
-
-  document.getElementById("soldCount").textContent =
-    allPlayers.filter(p => normalizeStatus(p) === "SOLD").length;
-
-  document.getElementById("unsoldCount").textContent =
-    allPlayers.filter(p => normalizeStatus(p) === "UNSOLD").length;
-
-  playerGrid.innerHTML = "";
-
-  if (filtered.length === 0) {
-    message.style.display = "block";
-    message.textContent = allPlayers.length
-      ? "No matching players found."
-      : "No players found.";
-    return;
-  }
-
-  message.style.display = "none";
-
-  filtered.forEach(function(player) {
-    const name = getValue(player, ["name", "Name"]) || "Unnamed Player";
-
-    const reg = getValue(player, [
-      "registrationNumber",
-      "registration_number",
-      "Registration Number"
-    ]) || "—";
-
-    const role = getValue(player, ["role", "Role"]) || "—";
-
-    const previousTeam = getValue(player, [
-      "team", "previousTeam", "previous_team", "Previous Team"
-    ]) || "—";
-
-    const soldTeam = getValue(player, [
-      "soldTeam", "sold_team", "Sold Team"
-    ]);
-
-    const soldPrice = getValue(player, [
-      "soldPrice", "sold_price", "Sold Price"
-    ]);
-
-    const status = normalizeStatus(player);
-
-    let statusClass = "status-pending";
-    let statusLabel = "PENDING";
-
-    if (status === "SOLD") {
-      statusClass = "status-sold";
-      statusLabel = "SOLD";
-    } else if (status === "UNSOLD") {
-      statusClass = "status-unsold";
-      statusLabel = "UNSOLD";
+    if(!data.success || !Array.isArray(data.teams)){
+      throw new Error(data.message || "Team data not available");
     }
 
-    const auctionTeam =
-      status === "SOLD" && soldTeam ? soldTeam : "—";
+    allTeams = data.teams;
 
-    const price =
-      status === "SOLD" ? formatPrice(soldPrice) : "—";
+    document.getElementById("totalTeams").textContent =
+      data.totalTeams || allTeams.length;
 
-    const card = document.createElement("article");
-    card.className = "player-card";
+    document.getElementById("totalPlayers").textContent =
+      data.totalSoldPlayers || 0;
 
-    card.innerHTML = `
-      <div class="player-name">${escapeHTML(name)}</div>
+    renderTeams();
 
-      <div class="reg-number">
-        REG NO: ${escapeHTML(reg)}
-      </div>
+    const params = new URLSearchParams(location.search);
+    const teamParam = params.get("team");
 
-      <div class="detail">
-        <strong>Role:</strong> ${escapeHTML(role)}
-      </div>
+    if(teamParam){
+      const found = allTeams.find(t =>
+        t.teamId.toLowerCase() === teamParam.toLowerCase() ||
+        t.teamName.toLowerCase() === teamParam.toLowerCase()
+      );
+      if(found) selectTeam(found.teamId);
+    }
 
-      <div class="detail">
-        <strong>Previous Team:</strong>
-        ${escapeHTML(previousTeam)}
-      </div>
+    status.textContent = "";
 
-      <div class="auction-box">
-        <div class="auction-heading">AUCTION RESULT</div>
+  }catch(error){
+    status.innerHTML =
+      '<span class="error">Unable to load teams. Please refresh the page.<br>' +
+      safe(error.message) + '</span>';
+  }
+}
 
-        <div class="detail">
-          <strong>Auction Team:</strong>
-          ${escapeHTML(auctionTeam)}
+function renderTeams(){
+  const grid = document.getElementById("teamGrid");
+
+  grid.innerHTML = allTeams.map(team => {
+    const over = Number(team.remaining) < 0;
+
+    return `
+      <div class="team-card"
+        id="card-${safe(team.teamId)}"
+        onclick="selectTeam('${safe(team.teamId)}')">
+
+        <h3>${safe(team.teamName)}</h3>
+
+        <div class="count">
+          ${Number(team.playerCount)} PLAYERS
         </div>
 
-        <div class="detail">
-          <strong>Sold Price:</strong>
-          ${price}
+        <div class="spent">
+          Spent: ${money(team.totalSpent)}
         </div>
 
-        <div class="detail">
-          <strong>Status:</strong><br>
-          <span class="status ${statusClass}">
-            ${statusLabel}
-          </span>
+        <div class="remaining ${over ? "over" : ""}">
+          Balance: ${money(team.remaining)}
         </div>
       </div>
     `;
+  }).join("");
+}
 
-    playerGrid.appendChild(card);
+function selectTeam(teamId){
+  const team = allTeams.find(t => t.teamId === teamId);
+  if(!team) return;
+
+  selectedTeam = team;
+
+  document.querySelectorAll(".team-card").forEach(card => {
+    card.classList.remove("active");
+  });
+
+  const activeCard = document.getElementById("card-" + teamId);
+  if(activeCard) activeCard.classList.add("active");
+
+  document.getElementById("squadSection").style.display = "block";
+  document.getElementById("selectedTeamName").textContent = team.teamName;
+  document.getElementById("selectedTeamId").textContent = team.teamId;
+
+  document.getElementById("playerCount").textContent = team.playerCount;
+  document.getElementById("totalSpent").textContent = money(team.totalSpent);
+  document.getElementById("remaining").textContent = money(team.remaining);
+
+  renderPlayers(team.players || []);
+
+  document.getElementById("squadSection").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
   });
 }
 
-async function loadPlayers() {
-  refreshButton.disabled = true;
-  refreshButton.textContent = "Loading...";
-  message.style.display = "block";
-  message.textContent = "Loading players...";
+function renderPlayers(players){
+  const grid = document.getElementById("playerGrid");
 
-  try {
-    const response = await fetch(API_URL, {
-      method: "GET",
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const result = await response.json();
-
-    if (result.success !== true || !Array.isArray(result.players)) {
-      throw new Error(result.message || "Invalid API response");
-    }
-
-    allPlayers = result.players;
-    renderPlayers();
-
-  } catch (error) {
-    console.error("KMPL player loading error:", error);
-
-    playerGrid.innerHTML = "";
-    message.style.display = "block";
-    message.textContent =
-      "Players load ചെയ്യാൻ കഴിഞ്ഞില്ല. Internet, Apps Script deployment എന്നിവ പരിശോധിച്ച് Refresh അമർത്തുക.";
-  } finally {
-    refreshButton.disabled = false;
-    refreshButton.textContent = "↻ Refresh Players";
+  if(!players.length){
+    grid.innerHTML = '<div class="message">No players found.</div>';
+    return;
   }
+
+  grid.innerHTML = players.map(player => {
+    const photo = safe(photoUrl(player));
+
+    return `
+      <div class="player-card">
+        <img src="${photo}"
+          alt="${safe(player.name)}"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          onerror="fallbackPhoto(this)">
+
+        <div class="player-info">
+          <h3>${safe(player.name)}</h3>
+          <p>${safe(player.registrationNumber)}</p>
+          <p>${safe(player.place)}</p>
+          <p>${safe(player.role)}</p>
+          <p>${safe(player.batting)} · ${safe(player.bowling)}</p>
+          <div class="price">${money(player.soldPrice)}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
-searchInput.addEventListener("input", renderPlayers);
-teamFilter.addEventListener("change", renderPlayers);
-refreshButton.addEventListener("click", loadPlayers);
+function showTeams(){
+  document.getElementById("squadSection").style.display = "none";
+  document.getElementById("teamGrid").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
 
-loadPlayers();
+function makePrintTeam(team){
+  const players = team.players || [];
+
+  return `
+    <section class="print-team">
+
+      <div class="print-title">
+        <h1>KMPL SEASON 05</h1>
+        <h2>${safe(team.teamName)}</h2>
+        <p>OFFICIAL TEAM SQUAD</p>
+      </div>
+
+      <div class="print-stats">
+        <div><strong>${team.playerCount}</strong>PLAYERS</div>
+        <div><strong>${money(team.totalSpent)}</strong>TOTAL SPENT</div>
+        <div><strong>${money(team.remaining)}</strong>BALANCE</div>
+      </div>
+
+      <div class="print-players">
+        ${players.map(player => `
+          <div class="print-player">
+            <img src="${safe(photoUrl(player))}"
+              alt="${safe(player.name)}"
+              onerror="this.style.display='none'">
+
+            <div>
+              <h3>${safe(player.name)}</h3>
+              <p>${safe(player.registrationNumber)}</p>
+              <p>${safe(player.place)} · ${safe(player.role)}</p>
+              <p class="print-price">${money(player.soldPrice)}</p>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+    </section>
+  `;
+}
+
+function printSelectedTeam(){
+  if(!selectedTeam) return;
+
+  const area = document.getElementById("printArea");
+  area.innerHTML = makePrintTeam(selectedTeam);
+
+  window.print();
+}
+
+function printAllTeams(){
+  if(!allTeams.length){
+    alert("Team data is not loaded yet.");
+    return;
+  }
+
+  const area = document.getElementById("printArea");
+  area.innerHTML = allTeams.map(makePrintTeam).join("");
+
+  window.print();
+}
+
+window.onafterprint = function(){
+  document.getElementById("printArea").innerHTML = "";
+};
+
+loadTeams();
 </script>
 
 </body>
