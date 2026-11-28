@@ -135,8 +135,6 @@ body{
   margin-bottom:8px;
 }
 
-/* CURRENT BID - NEW POSITION AND DESIGN */
-
 .bid-box{
   background:#292929;
   border:2px solid #d4af37;
@@ -325,45 +323,21 @@ button:disabled{
 }
 
 @media(max-width:500px){
-
-  body{
-    padding:9px;
-  }
-
-  .auction-card{
-    padding:13px;
-  }
-
-  .player-photo,
-  .photo-fallback{
+  body{padding:9px}
+  .auction-card{padding:13px}
+  .player-photo,.photo-fallback{
     width:190px;
     height:190px;
   }
-
-  .player-name{
-    font-size:22px;
-  }
-
-  .player-reg{
-    font-size:13px;
-  }
-
-  .current-bid{
-    font-size:44px;
-  }
-
-  .player-details{
-    grid-template-columns:1fr 1fr;
-  }
-
+  .player-name{font-size:22px}
+  .player-reg{font-size:13px}
+  .current-bid{font-size:44px}
+  .player-details{grid-template-columns:1fr 1fr}
   .photo-bid-buttons button{
     font-size:15px;
     padding:12px 5px;
   }
-
-  .buttons button{
-    flex:1 1 40%;
-  }
+  .buttons button{flex:1 1 40%}
 }
 </style>
 </head>
@@ -389,8 +363,6 @@ button:disabled{
   </div>
 
   <div id="auctionArea" class="auction-card" style="display:none">
-
-    <!-- PLAYER PHOTO AND BID BUTTONS -->
 
     <div class="photo-bid-area">
 
@@ -421,26 +393,18 @@ button:disabled{
       </div>
     </div>
 
-    <!-- PLAYER NAME -->
-
     <div id="playerName" class="player-name">
       PLAYER NAME
     </div>
-
-    <!-- REGISTRATION NUMBER -->
 
     <div id="playerReg" class="player-reg">
       KMPL000
     </div>
 
-    <!-- CURRENT BID MOVED BELOW REGISTRATION NUMBER -->
-
     <div class="bid-box">
       <div class="bid-label">CURRENT BID</div>
       <div id="currentBid" class="current-bid">₹1,000</div>
     </div>
-
-    <!-- PLAYER DETAILS -->
 
     <div class="player-details">
 
@@ -470,8 +434,6 @@ button:disabled{
       </div>
 
     </div>
-
-    <!-- AUCTION ACTION BUTTONS -->
 
     <div class="buttons">
 
@@ -526,8 +488,6 @@ button:disabled{
   GOLDEN WINGS PRESENTS KMPL SEASON 05
 </div>
 
-<!-- SOLD TEAM MODAL -->
-
 <div class="modal" id="soldModal">
 
   <div class="modal-content">
@@ -559,7 +519,7 @@ button:disabled{
 <script>
 
 /* =====================================
-   KMPL SEASON 05 API SETTINGS
+   KMPL API SETTINGS
 ===================================== */
 
 const API_URL =
@@ -592,10 +552,19 @@ const TEAM_LIST = [
 let allPlayers = [];
 let auctionPlayers = [];
 let unsoldPlayers = [];
+
 let currentIndex = 0;
 let currentBid = BASE_PRICE;
 let currentRound = 1;
 let isSaving = false;
+
+let liveHistory = [];
+
+/*
+  Live requests are queued so that rapid bid updates
+  do not overwrite each other out of order.
+*/
+let liveSyncQueue = Promise.resolve();
 
 function byId(id){
   return document.getElementById(id);
@@ -619,7 +588,10 @@ function formatMoney(value){
 }
 
 function getRegNo(player){
-  return player.registrationNumber || player.regNo || player.reg || "";
+  return player.registrationNumber ||
+         player.regNo ||
+         player.reg ||
+         "";
 }
 
 function getStatus(player){
@@ -630,7 +602,10 @@ function getStatus(player){
 }
 
 function getPlayerPhoto(player){
-  return player.photoUrl || player.photo || player.imageUrl || "";
+  return player.photoUrl ||
+         player.photo ||
+         player.imageUrl ||
+         "";
 }
 
 function shufflePlayers(players){
@@ -645,6 +620,120 @@ function shufflePlayers(players){
   }
 
   return list;
+}
+
+/* =====================================
+   LIVE AUCTION SYNC
+===================================== */
+
+function publishLiveState(player,status="LIVE",extra={}){
+
+  if(!player) return Promise.resolve(false);
+
+  const state = {
+
+    success:true,
+    live:true,
+
+    auctionStatus:status,
+    status:status,
+
+    updatedAt:new Date().toISOString(),
+
+    round:currentRound,
+
+    name:player.name || "Unknown Player",
+
+    registrationNumber:getRegNo(player),
+
+    currentBid:Number(currentBid || BASE_PRICE),
+
+    basePrice:BASE_PRICE,
+
+    place:player.place || "-",
+
+    role:player.role || "-",
+
+    battingStyle:
+      player.battingStyle || player.batting || "-",
+
+    bowlingStyle:
+      player.bowlingStyle || player.bowling || "-",
+
+    previousTeam:
+      player.previousTeam || player.team || "-",
+
+    soldTeam:extra.soldTeam || "",
+
+    soldPrice:Number(extra.soldPrice || 0),
+
+    /*
+      Reuse the same photo URL already used
+      by the Admin Auction page.
+    */
+    photo:getPlayerPhoto(player),
+
+    history:liveHistory.slice(-30)
+  };
+
+  const payload = {
+    action:"liveState",
+    password:PASSWORD,
+    state:state
+  };
+
+  liveSyncQueue = liveSyncQueue
+    .catch(function(){
+      return false;
+    })
+    .then(async function(){
+
+      try{
+
+        const response = await fetch(API_URL,{
+          method:"POST",
+          redirect:"follow",
+          headers:{
+            "Content-Type":"text/plain;charset=utf-8"
+          },
+          body:JSON.stringify(payload)
+        });
+
+        if(!response.ok){
+          throw new Error("Server error: " + response.status);
+        }
+
+        const result = await response.json();
+
+        if(!result.success){
+          throw new Error(
+            result.message || "Live Sync Failed"
+          );
+        }
+
+        console.log(
+          "KMPL Live Updated:",
+          state.registrationNumber,
+          state.auctionStatus,
+          state.currentBid
+        );
+
+        return true;
+
+      }catch(error){
+
+        console.error("KMPL Live Sync Error:",error);
+
+        showMessage(
+          "Live Sync Error: " + error.message,
+          "error"
+        );
+
+        return false;
+      }
+    });
+
+  return liveSyncQueue;
 }
 
 /* =====================================
@@ -801,6 +890,12 @@ function showPlayer(){
 
   updateDecreaseButton();
   updateCounter();
+
+  /*
+    Publish the selected player and the same photo
+    to the Public Live Auction display.
+  */
+  publishLiveState(player,"LIVE");
 }
 
 function photoError(){
@@ -824,6 +919,11 @@ function increaseBid(){
     formatMoney(currentBid);
 
   updateDecreaseButton();
+
+  publishLiveState(
+    auctionPlayers[currentIndex],
+    "LIVE"
+  );
 }
 
 function decreaseBid(){
@@ -842,6 +942,11 @@ function decreaseBid(){
     formatMoney(currentBid);
 
   updateDecreaseButton();
+
+  publishLiveState(
+    auctionPlayers[currentIndex],
+    "LIVE"
+  );
 }
 
 function updateDecreaseButton(){
@@ -967,6 +1072,24 @@ async function confirmSold(){
     player.soldPrice = currentBid;
     player.soldTeam = team;
 
+    liveHistory.push({
+      name:player.name,
+      registrationNumber:getRegNo(player),
+      status:"SOLD",
+      soldTeam:team,
+      soldPrice:currentBid,
+      time:new Date().toISOString()
+    });
+
+    /*
+      Send SOLD result to Live before moving
+      to the next player.
+    */
+    await publishLiveState(player,"SOLD",{
+      soldTeam:team,
+      soldPrice:currentBid
+    });
+
     closeSoldModal();
 
     showMessage(
@@ -1014,6 +1137,17 @@ async function markUnsold(){
     player.status = "UNSOLD";
 
     unsoldPlayers.push(player);
+
+    liveHistory.push({
+      name:player.name,
+      registrationNumber:getRegNo(player),
+      status:"UNSOLD",
+      soldTeam:"",
+      soldPrice:0,
+      time:new Date().toISOString()
+    });
+
+    await publishLiveState(player,"UNSOLD");
 
     showMessage(
       player.name + " marked as UNSOLD",
