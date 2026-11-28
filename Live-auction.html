@@ -211,10 +211,12 @@ const API_URL =
 "https://script.google.com/macros/s/AKfycbx4_dUYrVPQEQjjWThl0q2vxYTt1SntdunMQbkN7LSV3t3JwiPhJgYTVkJQMJiI8PduSA/exec";
 
 function text(id,value){
-  document.getElementById(id).textContent = value || "-";
+  document.getElementById(id).textContent =
+    value === undefined || value === null ? "" : value;
 }
 
 function photoUrl(value){
+
   if(!value) return "";
 
   value=String(value).trim();
@@ -222,9 +224,10 @@ function photoUrl(value){
   const m=value.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/)
     || value.match(/[?&]id=([a-zA-Z0-9_-]+)/);
 
-  if(m)
+  if(m){
     return "https://drive.google.com/thumbnail?id="+
       encodeURIComponent(m[1])+"&sz=w1000";
+  }
 
   return /^https?:\/\//i.test(value) ? value : "";
 }
@@ -241,10 +244,10 @@ function render(s){
 
   text("badge",state);
 
-  text("status","Last update: "+(s.updatedAt || "Connected"));
+  text("status","LIVE Connected | Last update: "+
+    (s.updatedAt || new Date().toLocaleTimeString()));
 
-  text(
-    "round",
+  text("round",
     s.round==="UNSOLD"
       ? "UNSOLD ROUND"
       : "KMPL SEASON 05 AUCTION"
@@ -258,10 +261,9 @@ function render(s){
 
   text("reg",s.registrationNumber || "");
 
-  text(
-    "bid",
-    "₹"+Number(s.currentBid || s.basePrice || 1000).toLocaleString("en-IN")
-  );
+  const amount = Number(s.currentBid || s.basePrice || 1000);
+
+  text("bid","₹"+amount.toLocaleString("en-IN"));
 
   const details=[
     "Place: "+(s.place||"-"),
@@ -277,21 +279,28 @@ function render(s){
   const img=document.getElementById("photo");
   const src=photoUrl(s.photo);
 
-  if(src && img.src!==src){
+  if(src){
 
-    img.onerror=()=>{
+    if(img.dataset.currentSrc !== src){
+
+      img.dataset.currentSrc=src;
       img.style.display="none";
-    };
 
-    img.onload=()=>{
-      img.style.display="block";
-    };
+      img.onload=()=>{
+        img.style.display="block";
+      };
 
-    img.src=src;
+      img.onerror=()=>{
+        img.style.display="none";
+      };
 
-  }else if(!src){
+      img.src=src;
+    }
+
+  }else{
 
     img.removeAttribute("src");
+    img.removeAttribute("data-current-src");
     img.style.display="none";
 
   }
@@ -336,18 +345,38 @@ async function refresh(){
 
     const response=await fetch(
       API_URL+"?action=liveState&_="+Date.now(),
-      {cache:"no-store"}
+      {
+        method:"GET",
+        cache:"no-store"
+      }
     );
 
-    if(!response.ok)
+    if(!response.ok){
       throw new Error("HTTP "+response.status);
+    }
 
     const data=await response.json();
 
-    if(data.success)
+    if(data.success === true){
+
       render(data.state || null);
-    else
-      throw new Error(data.message || "Unable to read LIVE state");
+
+    }
+    else if(data.action === "liveState"){
+
+      render(data);
+
+    }
+    else if(data.state){
+
+      render(data.state);
+
+    }
+    else{
+
+      throw new Error(data.message || "Invalid LIVE API response");
+
+    }
 
   }catch(e){
 
